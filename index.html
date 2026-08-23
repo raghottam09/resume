@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
-  <!-- Primary SEO Meta Tags -->
-  <title>Raghottam Jagirdar | Senior Data & Operations Analyst | Portfolio</title>
+  <!-- Senior Recruiter & Google SEO Metadata -->
+  <title>Raghottam Jagirdar | Senior Data & Operations Analyst</title>
   <meta name="title" content="Raghottam Jagirdar | Senior Data & Operations Analyst" />
   <meta name="description" content="Senior Data & Operations Analyst with 9+ years experience across Swiggy and Cognizant. Specializing in AI/LLM automation, GTM readiness, and analytics." />
-  <meta name="keywords" content="Raghottam Jagirdar, Data Analyst, Operations Analyst, Swiggy, Process Excellence, LLM Automation, SQL, Power BI, Bengaluru" />
+  <meta name="keywords" content="Raghottam Jagirdar, Data Analyst, Operations Analyst, Swiggy, Process Excellence, LLM Automation, SQL, Power BI, Bengaluru, GTM Readiness" />
   <meta name="author" content="Raghottam Jagirdar" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / LinkedIn / Facebook -->
+  <!-- Open Graph / LinkedIn Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://raghottam09.github.io/resume/" />
   <meta property="og:title" content="Raghottam Jagirdar | Senior Data & Operations Analyst" />
   <meta property="og:description" content="9+ years converting operational, customer, and GTM data into scalable business impact across consumer tech and quick commerce." />
+  <meta property="og:image" content="https://raghottam09.github.io/resume/assets/og-preview.png" />
 
-  <!-- JSON-LD Structured Data for Google Rich Snippets -->
+  <!-- Google JSON-LD Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,259 +40,563 @@
       "addressLocality": "Bengaluru",
       "addressCountry": "India"
     },
-    "knowsAbout": ["Process Excellence", "LLM Applications", "GTM Readiness", "SQL", "Power BI", "Data Analytics"]
+    "knowsAbout": [
+      "Process Excellence",
+      "LLM Applications",
+      "GTM Readiness",
+      "SQL",
+      "Power BI",
+      "Looker Studio",
+      "Executive Dashboards",
+      "SentimentRadar AI"
+    ]
   }
   </script>
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS & Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
 
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    /* Subtle radial glow background */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(15, 23, 42, 0) 70%);
+    }
+    
+    /* Clean glassmorphism styling */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    /* Print / PDF generation stylesheet */
     @media print {
       .no-print { display: none !important; }
-      body { background-color: #ffffff; color: #000000; }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 11pt; }
+      .glass-card { background: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+      a { text-decoration: none !important; color: #0f172a !important; }
+      .timeline-dot { background: #4f46e5 !important; }
+      .page-break { page-break-before: always; }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white font-sans min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Radial Background Accent -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] hero-glow pointer-events-none -z-10"></div>
 
   <!-- Navigation Bar -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <span class="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">RJ.</span>
-      <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80 transition-all duration-200">
+    <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center font-bold text-white text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          RJ
+        </div>
+        <span class="font-bold text-sm tracking-tight text-slate-200 group-hover:text-white transition-colors">
+          Raghottam Jagirdar
+        </span>
+      </a>
+
+      <!-- Recruiter Scanning Shortcuts -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wide uppercase text-slate-400">
         <a href="#impact" class="hover:text-indigo-400 transition-colors">Impact</a>
         <a href="#experience" class="hover:text-indigo-400 transition-colors">Experience</a>
         <a href="#projects" class="hover:text-indigo-400 transition-colors">Projects</a>
-        <a href="#skills" class="hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#skills" class="hover:text-indigo-400 transition-colors">Capabilities</a>
       </nav>
-      <div class="flex items-center gap-3">
-        <button onclick="window.print()" class="no-print hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-medium text-slate-300 hover:border-slate-500 transition-colors">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF
+
+      <!-- Action Utilities -->
+      <div class="flex items-center gap-3 no-print">
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900/90 text-xs font-medium text-slate-300 hover:text-white hover:border-slate-500 transition-all shadow-sm">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>Save PDF</span>
         </button>
-        <a href="mailto:raghottam09@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-all shadow-lg shadow-indigo-600/20">
-          <i data-lucide="mail" class="w-3.5 h-3.5"></i> Get in Touch
+        <a href="mailto:raghottam09@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-all shadow-lg shadow-indigo-600/25 active:scale-95">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>Contact</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+  <main class="max-w-6xl mx-auto px-6 py-10 space-y-16 flex-grow">
 
-    <!-- Hero / Header Section -->
-    <section class="space-y-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-medium">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Open to Senior Analytics & Ops Leadership Roles
+    <!-- Executive Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+      <div class="lg:col-span-8 space-y-5">
+        
+        <!-- Live Status Tag -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Open to Senior Analyst & Process Excellence Leadership</span>
+        </div>
+
+        <div class="space-y-1">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Raghottam Jagirdar
+          </h1>
+          <p class="text-xl sm:text-2xl font-medium text-indigo-400">
+            Senior Data & Operations Analyst
+          </p>
+        </div>
+
+        <p class="text-slate-300 text-base leading-relaxed max-w-2xl font-normal">
+          9+ years converting operational, customer, and GTM data into measurable outcomes across consumer internet and quick commerce[cite: 1]. Proven track record architecting AI-enabled support bot workflows, reducing handle time, and executing high-velocity product rollouts[cite: 1].
+        </p>
+
+        <!-- Dynamic Contact Bar -->
+        <div class="flex flex-wrap items-center gap-y-3 gap-x-6 text-xs sm:text-sm font-medium text-slate-400 pt-2 border-t border-slate-800/80">
+          <span class="inline-flex items-center gap-1.5 text-slate-300">
+            <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400 shrink-0"></i> Bengaluru, India
+          </span>
+          <a href="tel:+917207188615" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 transition-colors">
+            <i data-lucide="phone" class="w-4 h-4 text-indigo-400 shrink-0"></i> +91 7207188615
+          </a>
+          <a href="mailto:raghottam09@gmail.com" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4 text-indigo-400 shrink-0"></i> raghottam09@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/raghottam-jagirdar-822192124" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-indigo-400 hover:text-indigo-300 hover:underline transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4 shrink-0"></i> Profile
+          </a>
+        </div>
       </div>
-      
-      <div class="space-y-2">
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Raghottam Jagirdar</h1>
-        <p class="text-lg sm:text-xl font-medium text-slate-400">Senior Data & Operations Analyst</p>
-      </div>
 
-      <p class="text-slate-300 text-base max-w-3xl leading-relaxed">
-        9+ years converting operational, customer, and GTM data into measurable outcomes across consumer internet and quick commerce. Proven track record leading multi-category launch readiness, building LLM automation layers, and architecting executive KPI governance.
-      </p>
-
-      <!-- Contact Info Bar -->
-      <div class="flex flex-wrap items-center gap-y-3 gap-x-6 text-sm font-medium text-slate-400 pt-2">
-        <span class="inline-flex items-center gap-2 text-slate-300">
-          <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400 shrink-0"></i> Bengaluru, India
-        </span>
-        <a href="tel:+917207188615" class="inline-flex items-center gap-2 text-slate-300 hover:text-indigo-400 transition-colors">
-          <i data-lucide="phone" class="w-4 h-4 text-indigo-400 shrink-0"></i> +91 7207188615
-        </a>
-        <a href="mailto:raghottam09@gmail.com" class="inline-flex items-center gap-2 text-slate-300 hover:text-indigo-400 transition-colors">
-          <i data-lucide="mail" class="w-4 h-4 text-indigo-400 shrink-0"></i> raghottam09@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/raghottam-jagirdar-822192124" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 hover:underline transition-colors">
-          <i data-lucide="linkedin" class="w-4 h-4 shrink-0"></i> linkedin.com/in/raghottam-jagirdar-822192124
-        </a>
+      <!-- Candidate Avatar Profile Container -->
+      <div class="lg:col-span-4 flex justify-center lg:justify-end">
+        <div class="relative group">
+          <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center p-4 text-center overflow-hidden shadow-2xl">
+            <!-- Replace the placeholder below with your photo (e.g., <img src="./photo.jpg" class="w-full h-full object-cover" alt="Raghottam Jagirdar" />) -->
+            <div class="w-20 h-20 rounded-full bg-indigo-950/80 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold text-2xl mb-3 shadow-inner">
+              RJ
+            </div>
+            <div class="text-xs font-semibold text-slate-300">Swiggy Limited</div>
+            <div class="text-[11px] text-slate-400">Senior Process Excellence</div>
+            <div class="mt-3 px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700/60 text-[10px] font-mono text-indigo-400">
+              9+ Yrs Industry Track Record
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Key Metrics Highlight -->
-    <section id="impact" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm space-y-1">
-        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">₹30–40 Cr</div>
-        <div class="text-xs text-slate-400 font-medium">Instamart EMI Launch (First 30 Days)</div>
+    <!-- Executive Impact Metrics -->
+    <section id="impact" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-2">
+          <i data-lucide="trending-up" class="w-4 h-4 text-indigo-400"></i> Quantified Business Outcomes
+        </h2>
       </div>
-      <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm space-y-1">
-        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">+15%</div>
-        <div class="text-xs text-slate-400 font-medium">CSAT Lift via AI Bot Automation</div>
-      </div>
-      <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm space-y-1">
-        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">-1m 25s</div>
-        <div class="text-xs text-slate-400 font-medium">Average Handle Time (AHT) Reduction</div>
-      </div>
-      <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm space-y-1">
-        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">9 Launches</div>
-        <div class="text-xs text-slate-400 font-medium">Cross-Functional GTM Readiness</div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Metric 1 -->
+        <div class="glass-card p-5 rounded-xl space-y-2 relative overflow-hidden transition-all duration-300 hover:-translate-y-1">
+          <div class="text-xs text-slate-400 font-medium">Instamart EMI GMV</div>
+          <div class="text-3xl font-extrabold text-indigo-400 tracking-tight">₹30–40 Cr</div>
+          <p class="text-xs text-slate-300 leading-snug">Generated in first 30 days of launch; scaled high-ticket orders to ~1,000 units/day[cite: 1].</p>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="glass-card p-5 rounded-xl space-y-2 relative overflow-hidden transition-all duration-300 hover:-translate-y-1">
+          <div class="text-xs text-slate-400 font-medium">Support CSAT Lift</div>
+          <div class="text-3xl font-extrabold text-emerald-400 tracking-tight">+15%</div>
+          <p class="text-xs text-slate-300 leading-snug">Delivered via AI/LLM conversational bot flow redesign and intelligent policy changes[cite: 1].</p>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="glass-card p-5 rounded-xl space-y-2 relative overflow-hidden transition-all duration-300 hover:-translate-y-1">
+          <div class="text-xs text-slate-400 font-medium">Resolution Efficiency</div>
+          <div class="text-3xl font-extrabold text-indigo-400 tracking-tight">-1m 25s</div>
+          <p class="text-xs text-slate-300 leading-snug">Reduction in Average Handle Time (AHT) while driving down ITO by 9% across teams[cite: 1].</p>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="glass-card p-5 rounded-xl space-y-2 relative overflow-hidden transition-all duration-300 hover:-translate-y-1">
+          <div class="text-xs text-slate-400 font-medium">GTM Readiness Execution</div>
+          <div class="text-3xl font-extrabold text-emerald-400 tracking-tight">9 Launches</div>
+          <p class="text-xs text-slate-300 leading-snug">Cross-functional readiness tracked with multi-tier stage performance governance[cite: 1].</p>
+        </div>
+
       </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- Work Experience Timeline -->
     <section id="experience" class="space-y-6">
       <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
-        <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-          <i data-lucide="briefcase" class="w-5 h-5 text-indigo-400"></i> Work Experience
+        <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+          <i data-lucide="briefcase" class="w-5 h-5 text-indigo-400"></i> Professional Experience
         </h2>
+        <span class="text-xs font-mono text-slate-400 hidden sm:inline">2016 – Present</span>
       </div>
 
-      <div class="space-y-8">
-        <!-- Role 1 -->
-        <div class="relative pl-6 border-l border-slate-800 space-y-3">
-          <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-indigo-500 ring-4 ring-slate-950"></div>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-            <h3 class="text-base font-bold text-white">Senior Analyst – Process Excellence</h3>
-            <span class="text-xs text-slate-400 font-mono">May 2024 – Present</span>
+      <div class="space-y-8 relative before:absolute before:top-3 before:bottom-3 before:left-[17px] before:w-[2px] before:bg-slate-800">
+        
+        <!-- Experience 1 -->
+        <div class="relative pl-10 group">
+          <div class="timeline-dot absolute left-3 top-1.5 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-slate-950 group-hover:bg-indigo-400 transition-colors"></div>
+          
+          <div class="glass-card p-6 rounded-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800/80 pb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">Senior Analyst – Process Excellence</h3>
+                <div class="text-sm font-semibold text-indigo-400">Swiggy Limited</div>
+              </div>
+              <span class="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-800 w-fit">
+                May 2024 – Present
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 list-disc list-outside ml-4 leading-relaxed">
+              <li>Lead Process Design & Excellence across 4 core business verticals, owning PMO governance, operational rhythm, and launch execution[cite: 1].</li>
+              <li>Re-engineered AI/LLM conversational bot flows and automated policy trees, reducing ITO by 9%, cutting AHT by 1m 25s, and increasing CSAT by 15%[cite: 1].</li>
+              <li>Engineered a sprint-based change-management framework that boosted adoption of critical operational process updates by 30%[cite: 1].</li>
+              <li>Owned operational readiness tracking for 9 launches, converting performance signals into actionable policy and product decisions[cite: 1].</li>
+              <li>Built real-time Power BI and Looker Studio dashboards providing leadership visibility into operational KPIs and throughput metrics[cite: 1].</li>
+            </ul>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-800/50 text-xs font-mono">Process Architecture</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-800/50 text-xs font-mono">LLM Automation</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-800/50 text-xs font-mono">PMO Governance</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-800/50 text-xs font-mono">Power BI</span>
+            </div>
           </div>
-          <div class="text-sm font-medium text-indigo-400">Swiggy Limited</div>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc list-outside ml-4 leading-relaxed">
-            <li>Lead Process Design & Excellence across 4 lines of business, owning PMO governance, GTM readiness, and operating rhythms.</li>
-            <li>Redesigned AI/LLM customer-support bot logic and policy flows, cutting AHT by 1m 25s, reducing ITO by 9%, and lifting CSAT by 15%.</li>
-            <li>Established a sprint-based change-management framework boosting adoption of priority process changes by 30%.</li>
-            <li>Owned readiness tracking for 9 product launches, translating stage performance signals into product and operational decisions.</li>
-            <li>Architected Power BI and Looker Studio dashboards converting complex process data into leadership-ready KPI cockpits.</li>
-          </ul>
         </div>
 
-        <!-- Role 2 -->
-        <div class="relative pl-6 border-l border-slate-800 space-y-3">
-          <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-            <h3 class="text-base font-bold text-white">Social Media Analyst</h3>
-            <span class="text-xs text-slate-400 font-mono">Jun 2019 – Apr 2024</span>
+        <!-- Experience 2 -->
+        <div class="relative pl-10 group">
+          <div class="timeline-dot absolute left-3 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950 group-hover:bg-indigo-400 transition-colors"></div>
+          
+          <div class="glass-card p-6 rounded-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800/80 pb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">Social Media Analyst</h3>
+                <div class="text-sm font-semibold text-indigo-400">Swiggy Limited</div>
+              </div>
+              <span class="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-800 w-fit">
+                Jun 2019 – Apr 2024
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 list-disc list-outside ml-4 leading-relaxed">
+              <li>Managed escalated customer issues across digital channels, balancing brand risk mitigation with service-recovery compliance[cite: 1].</li>
+              <li>Monitored public sentiment trends to detect emerging operational issues before escalation across the customer ecosystem[cite: 1].</li>
+              <li>Produced sentiment and trend analyses translating unstructured feedback into actionable service-improvement roadmaps[cite: 1].</li>
+            </ul>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50 text-xs font-mono">Sentiment Analysis</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50 text-xs font-mono">Crisis Governance</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50 text-xs font-mono">RCA</span>
+            </div>
           </div>
-          <div class="text-sm font-medium text-indigo-400">Swiggy Limited</div>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc list-outside ml-4 leading-relaxed">
-            <li>Managed high-stakes escalations across digital channels, mitigating brand risk while enforcing customer recovery policies.</li>
-            <li>Monitored public conversation vectors to identify emerging reputation vulnerabilities prior to broader escalations.</li>
-            <li>Delivered recurring sentiment and trend analytics informing continuous service and product improvements.</li>
-          </ul>
         </div>
 
-        <!-- Role 3 -->
-        <div class="relative pl-6 border-l border-slate-800 space-y-3">
-          <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-slate-700 ring-4 ring-slate-950"></div>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-            <h3 class="text-base font-bold text-white">Research Analyst</h3>
-            <span class="text-xs text-slate-400 font-mono">Aug 2016 – Dec 2018</span>
+        <!-- Experience 3 -->
+        <div class="relative pl-10 group">
+          <div class="timeline-dot absolute left-3 top-1.5 w-3 h-3 rounded-full bg-slate-700 ring-4 ring-slate-950 group-hover:bg-indigo-400 transition-colors"></div>
+          
+          <div class="glass-card p-6 rounded-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800/80 pb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">Research Analyst</h3>
+                <div class="text-sm font-semibold text-indigo-400">Cognizant Technology Solutions</div>
+              </div>
+              <span class="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-800 w-fit">
+                Aug 2016 – Dec 2018
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 list-disc list-outside ml-4 leading-relaxed">
+              <li>Standardized SOPs and workflow guidelines for analysts covering market intelligence across 26 distinct industry verticals[cite: 1].</li>
+              <li>Delivered secondary research across U.S. Technology, Banking, and Retail utilizing regulatory filings and corporate reports[cite: 1].</li>
+              <li>Managed project tracking pipelines, resolving tooling blockers and delivering status reports for stakeholders[cite: 1].</li>
+            </ul>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50 text-xs font-mono">Secondary Research</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50 text-xs font-mono">SOP Design</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/60 text-slate-300 border border-slate-700/50 text-xs font-mono">Stakeholder Reporting</span>
+            </div>
           </div>
-          <div class="text-sm font-medium text-indigo-400">Cognizant Technology Solutions</div>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc list-outside ml-4 leading-relaxed">
-            <li>Standardized SOPs and workflow guidelines for associates publishing news across 26 discrete industries.</li>
-            <li>Produced secondary research across U.S. Technology, Banking, and Retail utilizing regulatory filings and primary releases.</li>
-          </ul>
         </div>
+
       </div>
     </section>
 
-    <!-- Key Initiatives & Projects -->
+    <!-- Key Initiatives & Featured Projects -->
     <section id="projects" class="space-y-6">
-      <div class="border-b border-slate-800 pb-3">
-        <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-          <i data-lucide="layers" class="w-5 h-5 text-indigo-400"></i> Featured Projects & Initiatives
-        </h2>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-3">
+        <div>
+          <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+            <i data-lucide="layers" class="w-5 h-5 text-indigo-400"></i> High-Impact Initiatives
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Filter by functional focus area</p>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs font-semibold no-print" id="filter-container">
+          <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1 rounded-md bg-indigo-600 text-white transition-all">All</button>
+          <button onclick="filterProjects('growth')" class="filter-btn px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Fintech & GTM</button>
+          <button onclick="filterProjects('ai')" class="filter-btn px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">AI & Analytics</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 transition-colors space-y-2">
-          <div class="flex justify-between items-start">
-            <h3 class="font-bold text-white text-base">Instamart EMI / No-Cost EMI Launch</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-medium">Fintech / Growth</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="projects-grid">
+        
+        <!-- Project 1 -->
+        <div class="project-card glass-card p-6 rounded-xl space-y-3 transition-all duration-300 hover:border-indigo-500/40 flex flex-col justify-between" data-category="growth">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded">Fintech / Scale</span>
+              <span class="text-xs font-mono text-slate-400">Swiggy Instamart</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Instamart EMI & No-Cost EMI Launch</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Led the operational launch of EMI/NCEMI via Juspay and Pine Labs integrations, driving ₹30–40 Cr in GMV in the first 30 days and sustaining ~1,000 units/day[cite: 1].
+            </p>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Integrated standard and no-cost EMI via Juspay & Pine Labs, driving ₹30–40 Cr in the initial 30-day window and supporting ~1,000 units/day.
-          </p>
+          <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+            <span>Payment Integrations</span>
+            <span class="text-emerald-400 font-semibold font-mono">₹30-40 Cr GMV</span>
+          </div>
         </div>
 
-        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 transition-colors space-y-2">
-          <div class="flex justify-between items-start">
-            <h3 class="font-bold text-white text-base">Partner Pulse & SentimentRadar AI</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-medium">GenAI / NLP</span>
+        <!-- Project 2 -->
+        <div class="project-card glass-card p-6 rounded-xl space-y-3 transition-all duration-300 hover:border-indigo-500/40 flex flex-col justify-between" data-category="ai">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-400 bg-indigo-950/60 border border-indigo-800/40 px-2 py-0.5 rounded">GenAI / NLP</span>
+              <span class="text-xs font-mono text-slate-400">Internal AI Platform</span>
+            </div>
+            <h3 class="text-base font-bold text-white">SentimentRadar AI & Partner Pulse</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Architected an LLM-powered Sprinklr layer for thematic sentiment clustering and competitor benchmarking alongside real-time partner performance tracking[cite: 1].
+            </p>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Designed an AI layer on Sprinklr for thematic clustering and competitor benchmarking alongside an automated operational monitor.
-          </p>
+          <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+            <span>LLMs & Clustering</span>
+            <span class="text-indigo-400 font-semibold font-mono">Semantic Insights</span>
+          </div>
         </div>
 
-        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 transition-colors space-y-2">
-          <div class="flex justify-between items-start">
-            <h3 class="font-bold text-white text-base">Swiggy DineCash Launch</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-medium">GTM Strategy</span>
+        <!-- Project 3 -->
+        <div class="project-card glass-card p-6 rounded-xl space-y-3 transition-all duration-300 hover:border-indigo-500/40 flex flex-col justify-between" data-category="growth">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded">GTM Strategy</span>
+              <span class="text-xs font-mono text-slate-400">Swiggy Dineout</span>
+            </div>
+            <h3 class="text-base font-bold text-white">DineCash Cashback Product</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Executed GTM launch for Swiggy Dineout's cashback engine, enabling instant bill rewards and generating an estimated 7% increase in Orders Per Day (OPD)[cite: 1].
+            </p>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Launched Swiggy Dineout's instant bill-payment cashback product, propelling a ~7% growth in Orders Per Day (OPD).
-          </p>
+          <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+            <span>GTM Readiness</span>
+            <span class="text-emerald-400 font-semibold font-mono">+7% OPD Growth</span>
+          </div>
         </div>
 
-        <div class="p-5 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 transition-colors space-y-2">
-          <div class="flex justify-between items-start">
-            <h3 class="font-bold text-white text-base">GSTIN B2B Invoicing Engine</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-medium">B2B Product</span>
+        <!-- Project 4 -->
+        <div class="project-card glass-card p-6 rounded-xl space-y-3 transition-all duration-300 hover:border-indigo-500/40 flex flex-col justify-between" data-category="growth">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded">B2B Product</span>
+              <span class="text-xs font-mono text-slate-400">Instamart B2B</span>
+            </div>
+            <h3 class="text-base font-bold text-white">GSTIN B2B Invoicing Infrastructure</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Enabled automated GSTIN capture and compliant invoicing workflows across Instamart orders, unlocking Input Tax Credit (ITC) for enterprise accounts[cite: 1].
+            </p>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Enabled compliant GSTIN capture and invoicing for Instamart, unlocking Input Tax Credit (ITC) for business customers.
-          </p>
+          <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+            <span>Compliance & Invoicing</span>
+            <span class="text-slate-300 font-semibold font-mono">Enterprise ITC</span>
+          </div>
         </div>
+
+        <!-- Project 5 -->
+        <div class="project-card glass-card p-6 rounded-xl space-y-3 transition-all duration-300 hover:border-indigo-500/40 flex flex-col justify-between" data-category="growth">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded">Quick Commerce</span>
+              <span class="text-xs font-mono text-slate-400">Private Label</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Jus+ Shop Value-Grocery Model</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Contributed to the standalone value-grocery app launch, operating an independent FMCG catalog, dynamic pricing framework, and supply chain ecosystem[cite: 1].
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+            <span>Supply Chain & Catalog</span>
+            <span class="text-slate-300 font-semibold font-mono">Value FMCG</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- Skills & Education Grid -->
-    <section id="skills" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="space-y-4">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i> Technical & Tools
+    <!-- Core Capabilities & Skills Matrix -->
+    <section id="skills" class="space-y-6">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+          <i data-lucide="cpu" class="w-5 h-5 text-indigo-400"></i> Competency & Toolkit Matrix
         </h2>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">SQL</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">Power BI</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">Looker Studio</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">Advanced Excel</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">LLM Applications</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">Bot Logic Design</span>
-        </div>
       </div>
 
-      <div class="space-y-4">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="target" class="w-4 h-4 text-indigo-400"></i> Core Competencies
-        </h2>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">GTM Readiness</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">Process Design</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">PMO Governance</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">RCA & Sentiment</span>
-          <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800/80 text-slate-200 border border-slate-700">Agile / Sprint Delivery</span>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- Pillar 1 -->
+        <div class="glass-card p-5 rounded-xl space-y-3">
+          <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Data & BI Engineering
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">SQL[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Power BI[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Looker Studio[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Advanced Excel[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">KPI Cockpits[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Data Storytelling[cite: 1]</span>
+          </div>
         </div>
-      </div>
 
-      <div class="space-y-4">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-400"></i> Education
-        </h2>
-        <div class="p-3.5 rounded-lg border border-slate-800 bg-slate-900/30 space-y-1">
-          <div class="font-bold text-sm text-white">B.E. Computer Science & Engineering</div>
-          <div class="text-xs text-slate-400">JNTU Hyderabad (2016)</div>
+        <!-- Pillar 2 -->
+        <div class="glass-card p-5 rounded-xl space-y-3">
+          <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+            <i data-lucide="bot" class="w-4 h-4"></i> AI & Process Automation
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">LLM Applications[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Bot Logic Design[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">NLP & Sentiment[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Thematic Clustering[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Policy Automation[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Sprinklr AI[cite: 1]</span>
+          </div>
         </div>
+
+        <!-- Pillar 3 -->
+        <div class="glass-card p-5 rounded-xl space-y-3">
+          <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Leadership & Operations
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">GTM Readiness[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">PMO Governance[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Change Management[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Root-Cause Analysis[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Sprint Delivery[cite: 1]</span>
+            <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-md text-xs text-slate-200">Process Design[cite: 1]</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education & Credentials -->
+    <section class="space-y-4">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2.5">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400"></i> Education
+        </h2>
+      </div>
+      
+      <div class="glass-card p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base font-bold text-white">B.E. Computer Science & Engineering[cite: 1]</h3>
+          <p class="text-xs text-slate-400">Jawaharlal Nehru Institute of Technology (JNTU-H)[cite: 1]</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded border border-slate-800 w-fit">
+          Graduated 2016[cite: 1]
+        </span>
       </div>
     </section>
 
   </main>
 
-  <footer class="max-w-5xl mx-auto px-6 py-8 border-t border-slate-800 text-center text-xs text-slate-500">
-    Designed for high-speed recruitment review & SEO discovery. Built on GitHub Pages.
+  <!-- Clean Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-8 no-print">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        © 2026 Raghottam Jagirdar. Hosted on GitHub Pages.
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:raghottam09@gmail.com" class="hover:text-indigo-400 transition-colors">raghottam09@gmail.com</a>
+        <span>•</span>
+        <a href="tel:+917207188615" class="hover:text-indigo-400 transition-colors">+91 7207188615</a>
+        <span>•</span>
+        <a href="https://www.linkedin.com/in/raghottam-jagirdar-822192124" target="_blank" rel="noreferrer" class="hover:text-indigo-400 transition-colors">LinkedIn</a>
+      </div>
+    </div>
   </footer>
 
+  <!-- Interactive JavaScript Engine -->
   <script>
+    // Initialize Lucide Icons
     lucide.createIcons();
+
+    // Interactive Project Filtering
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      // Update button styling
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('text-slate-400');
+      });
+      event.target.classList.add('bg-indigo-600', 'text-white');
+      event.target.classList.remove('text-slate-400');
+
+      // Filter animations
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+        } else {
+          card.style.display = 'none';
+          card.style.opacity = '0';
+        }
+      });
+    }
   </script>
 </body>
 </html>
